@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>三水会 | 登山活动与会员报名</title>
+    <meta
+      name="description"
+      content="三水会是面向会员的登山组织，定期发布活动信息，支持会员报名并查询历史活动。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="三水会主页">
+        <span class="brand-mark">三</span>
+        <span>
+          <strong>三水会</strong>
+          <small>Mountain Club</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#events">近期活动</a>
+        <a href="#history">历史查询</a>
+        <a href="#about">关于我们</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-image" src="./assets/mountain-hero.png" alt="晨雾中的山脊和登山路线" />
+        <div class="hero-content">
+          <p class="eyebrow">会员制登山组织</p>
+          <h1 id="hero-title">三水会</h1>
+          <p class="hero-copy">
+            定期组织安全、稳健、有风景的登山活动。查看近期计划，选择适合自己的路线，提交报名后等待领队确认。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#events">查看近期活动</a>
+            <a class="button secondary" href="#history">查询历史活动</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="notice-band" aria-label="下次活动摘要">
+        <div>
+          <span class="label">下次活动</span>
+          <strong>7月12日 高尾山清晨纵走</strong>
+        </div>
+        <div>
+          <span class="label">报名状态</span>
+          <strong>开放中 · 剩余 8 席</strong>
+        </div>
+        <div>
+          <span class="label">集合地点</span>
+          <strong>高尾山口站 07:30</strong>
+        </div>
+      </section>
+
+      <section id="events" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Upcoming</p>
+            <h2>近期活动</h2>
+          </div>
+          <p>活动按难度、预计时长与席位状态整理，会员可直接提交报名意向。</p>
+        </div>
+
+        <div class="event-grid" id="upcomingEvents"></div>
+      </section>
+
+      <section id="history" class="section history-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Archive</p>
+            <h2>历史活动查询</h2>
+          </div>
+          <p>按关键词或难度快速筛选过往路线，方便会员回顾记录和选择下一次目标。</p>
+        </div>
+
+        <div class="filters" role="search">
+          <label>
+            <span>关键词</span>
+            <input id="historySearch" type="search" placeholder="例如：富士、溪谷、初心" />
+          </label>
+          <label>
+            <span>难度</span>
+            <select id="difficultyFilter">
+              <option value="all">全部难度</option>
+              <option value="初级">初级</option>
+              <option value="中级">中级</option>
+              <option value="进阶">进阶</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="history-list" id="historyList" aria-live="polite"></div>
+      </section>
+
+      <section id="about" class="section about">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>关于三水会</h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            三水会重视安全、节奏和同伴照应。每次活动都会提前公布路线、集合地点、装备建议和领队信息。
+          </p>
+          <p>
+            报名后，领队会根据天气、路线状态和会员经验确认最终名单。历史活动会保留路线摘要，便于会员查询。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="signupDialog" class="dialog">
+      <form method="dialog" class="signup-form" id="signupForm">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Signup</p>
+            <h2 id="dialogTitle">活动报名</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="关闭报名表">×</button>
+        </div>
+        <input type="hidden" id="selectedEvent" />
+        <label>
+          <span>会员姓名</span>
+          <input type="text" id="memberName" required placeholder="请输入姓名" />
+        </label>
+        <label>
+          <span>联系方式</span>
+          <input type="text" id="memberContact" required placeholder="邮箱或电话" />
+        </label>
+        <label>
+          <span>备注</span>
+          <textarea id="memberNote" rows="4" placeholder="装备情况、同行人数或需要领队注意的事项"></textarea>
+        </label>
+        <menu class="form-actions">
+          <button class="button secondary" value="cancel">取消</button>
+          <button class="button primary" id="submitSignup" value="default">提交报名</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <span>© 2026 三水会</span>
+      <span>活动信息以领队最终通知为准</span>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
