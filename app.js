@@ -8,7 +8,7 @@ const upcomingEvents = [
     route: "高尾山口站 - 稻荷山路线 - 山顶 - 1号路下山",
     duration: "约 4.5 小时",
     leader: "林 领队",
-    note: "适合第一次参加三水会活动的会员。"
+    note: "适合第一次参加山水会活动的会员。"
   },
   {
     title: "奥多摩溪谷避暑行",
